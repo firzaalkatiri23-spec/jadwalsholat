@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+       <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Sholat - BQ Islamic Boarding School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<style>
+:root {
+    --primary-blue: #005A9C;
+    --accent-green: #84C62F;
+    --accent-orange: #F5A623;
+    --text-dark: #333333;
+    --text-light: #f8f9fa;
+    --bg-light: #f4f8fa;
+    --bg-white: #ffffff;
+    --border-color: #dee2e6;
+    --logo-gradient: linear-gradient(90deg, var(--accent-green), var(--primary-blue));
+    
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+* {
+   margin: 0px;
+   padding: 0px;
+   box-sizing: border-box;
+   font-family: var(--font-body);
+}
+
+header {
+    background-color: var(--primary-blue);
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    box-shadow: 0px 2px 4px;
+}
+
+main {
+  display: inline-flex;
+  align-items: center;
+}
+
+img {
+    width: 100px;
+    margin-left: 60px;
+}
+
+.nav-bar1 {
+    color: var(--text-light);
+    margin-left: 300px;
+    font-size: large;
+}
+
+.info-lokasi {
+    margin-top: 50px;
+    margin-left: 150px;
+}
+
+.info {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    width: 950px;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+.clok-display {
+    margin-left: 500px;
+    font-size: xx-large;
+}
+
+#jam {
+    color: var(--accent-orange);
+}
+
+#tanggal {
+    margin-top: 10px;
+}
+
+.info-waktu-sholat {
+    margin-top: 20px;
+    background: var(--logo-gradient);
+    width: 950px;
+    padding: 20px;
+    border-radius: 6px;
+    color: var(--text-light);
+    margin-left: 150px;
+}
+
+.info-waktu {
+    margin-left: 290px;
+}
+
+.font-space {
+    font-size: large;
+    margin-left: 70px;
+}
+
+.font-space2 {
+    margin-top: 10px;
+    font-size: xx-large;
+}
+
+.info-jadwal-sholat {
+    margin-top: 20px;
+}
+
+.info-jadwal {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 59px;
+}
+
+.jadwal {
+    background: var(--logo-gradient);
+    padding: 30px;
+    margin-left: 90px;
+    border-radius: 6px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.container {
+    margin-top: 20px;
+    background-color: var(--primary-blue);
+    padding: 30px;
+    width: 950px;
+    margin-left: 150px;
+    border-radius: 6px;
+}
+
+.box0 {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 150px;
+}
+
+input {
+    width: 300px;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.b1 {
+    margin-left: 17px;
+}
+
+.b2 {
+    margin-left: 17px;
+}
+
+.btn0 {
+    text-decoration: none;
+    padding: 10px;
+    background-color: var(--accent-green);
+    color: var(--text-light);
+    border-radius: 6px;
+}
+
+
+.btn1 {
+    text-decoration: none;
+    padding: 10px;
+    background-color: var(--accent-orange);
+    color: var(--text-light);
+    border-radius: 6px;
+}
+
+footer {
+    margin-top: 50px;
+    background-color: var(--primary-blue) ;
+    padding: 20px;
+    color: var(--text-light);
+}
+
+</style>
+<script>
+
+function map () {
+    const lokasi = ["Asia / bogor baru"];
+    document.getElementById('Lokasi').textContent = lokasi;
+}
+
+navigator.geolocation.getCurrentPosition(map);
+
+</script>
+<script>
+
+function jamdigital () {
+    const now = new Date();
+
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    hours = hours.toString().padStart(2, '0');
+    minutes = minutes.toString().padStart(2, '0');
+    seconds = seconds.toString().padStart(2, '0');
+
+    const jamdigital = `${hours}:${minutes}:${seconds}`;
+    document.getElementById('jam').textContent = jamdigital;
+
+}
+
+setInterval(jamdigital,1000);
+
+jamdigital();
+
+</script>
+<script>
+
+function tanggal () {
+    const day = new Date();
+
+    let month = day.getMonth();
+    month = day.toString().padStart(2, '0');
+
+    const days = `${month}`;
+    document.getElementById('tanggal').textContent = days;
+}
+
+setInterval(tanggal, 1000);
+
+tanggal();
+
+
+</script>
+<script>
+
+ function menit () {
+    const day = new Date();
+
+    let minutes = day.getMinutes();
+    minutes = minutes.toString().padStart(2, '0');
+
+    const minutesx = `${minutes}`;
+    document.getElementById('menit').textContent = minutesx;
+}
+
+setInterval(menit, 1000);
+
+menit();
+
+</script>
+<script>
+
+function waktu () {
+    const now = new Date();
+
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    hours = hours.toString().padStart(2, '0');
+    minutes = minutes.toString().padStart(2, '0');
+    seconds = seconds.toString().padStart(2, '0');
+
+    const jamwaktu = `${hours}:${minutes}:${seconds}`;
+    document.getElementById('waktu').textContent = jamwaktu;
+
+}
+
+setInterval(waktu, 1000);
+
+waktu();
+
+</script>
+<script>
+
+ const resultElement = document.getElementById('cari');
+
+        function getLocation() {
+        
+            if (navigator.geolocation) {
+                
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                resultElement.textContent = "Geolocation tidak didukung oleh browser ini.";
+            }
+        }
+
+    
+        function showPosition(position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+            resultElement.textContent = `Lintang: ${latitude}, Bujur: ${longitude}`;
+            console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+        }
+
+
+        function showError(error) {
+            switch (error.code) {
+                case error.PERMISSION_DENIED:
+                    resultElement.textContent = "Pengguna menolak permintaan Geolocation.";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    resultElement.textContent = "Informasi lokasi tidak tersedia.";
+                    break;
+                case error.TIMEOUT:
+                    resultElement.textContent = "Waktu untuk mendapatkan lokasi habis.";
+                    break;
+                case error.UNKNOWN_ERROR:
+                    resultElement.textContent = "Terjadi kesalahan yang tidak diketahui.";
+                    break;
+            }
+        }
+
+
+getLocation();
+showPosition();
+showError();
+
+
+
+</script>
+<body>
+  <header>
+      <main>
+          <div class="nav-bar">
+             <img src="images/image-removebg-preview.png" alt="">
+          </div>
+          <div class="nav-bar1">
+            <h1>Bina Qurani Mosque</h1>
+          </div>
+      </main>
+  </header>  
+<div class="info-lokasi">
+   <div class="info">
+      <div class="top-info">
+        <h1 id="Lokasi">Memuatkan Lokasi....</h1>
+        <p id="tanggal">Memuatkan Tanggal....</p>
+      </div>
+      <div class="clok-display">
+      <p id="jam">--:--:--</p>
+      </div>
+   </div>
+</div>  
+<div class="info-waktu-sholat">
+    <div class="info-waktu">
+        <div class="waktu">
+            <p class="font-space">Waktu Sholat Berikutnya</p>
+            <h3 class="font-space2"><span id="menit">--</span> dalam azan <span id="waktu">--:--:--</span></h3>
+        </div>
+    </div>
+</div>
+<div class="info-jadwal-sholat">
+    <div class="info-jadwal">
+        <div class="jadwal">
+            <h4 class="">SUBUH</h4>
+            <p class="box2">04:08</p>
+        </div>
+        <div class="jadwal">
+            <h4 class="box1">DZUHUR</h4>
+            <p class="box2">11:30</p>
+        </div>
+        <div class="jadwal">
+            <h4 class="box1">ASHAR</h4>
+            <p class="box2">14:47</p>
+        </div>
+        <div class="jadwal">
+            <h4 class="box1">MAGHRIB</h4>
+            <p class="box2">17:46</p>
+        </div>
+        <div class="jadwal">
+            <h4 class="box1">ISYA</h4>
+            <p class="box2">18:57</p>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="box0">
+        <div class="b">
+            <input type="text" placeholder="Masukkan lokasi anda saat ini">
+        </div>
+        <div class="b1">
+            <a href="" class="btn0">Cari</a>
+        </div>
+        <div class="b2">
+            <a href="" class="btn1" id="cari">Gunakan Lokasi Anda</a>
+        </div>
+    </div>
+</div>
+<footer>
+    <p>&copy;Developer By Firza Al-katiri All Reverse</p>
+</footer>
+</body>
+</html>
